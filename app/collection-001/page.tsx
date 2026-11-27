@@ -1,0 +1,2 @@
+import { products, ProductCard, SiteHeader, SiteFooter } from "../store-data";
+export default function CollectionPage() { return <><SiteHeader/><main><section className="collection-banner"><div className="eyebrow">The first study / 2026</div><h1>Collection <em>001</em></h1><p>Everyday forms, reconsidered through shape, proportion and construction.</p></section><section className="inner-page"><div className="product-grid shop-grid">{products.map(p=><ProductCard key={p.slug} product={p}/>)}</div></section></main><SiteFooter/></>; }
