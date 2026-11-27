@@ -7,7 +7,7 @@ const products = [
     number: "01",
     name: "Structure Tee",
     category: "The architectural essential",
-    image: "/images/structure-tee.svg",
+    image: "/ORA/images/structure-tee.svg",
     intro: "A familiar form, given a new architecture.",
     details: [
       "Relaxed, box-fit silhouette",
@@ -22,7 +22,7 @@ const products = [
     number: "02",
     name: "Wrap Tee",
     category: "An exercise in movement",
-    image: "/images/wrap-tee.svg",
+    image: "/ORA/images/wrap-tee.svg",
     intro: "An asymmetric layer that moves with the body.",
     details: [
       "Relaxed boxy silhouette",
@@ -37,7 +37,7 @@ const products = [
     number: "03",
     name: "Panel Tee",
     category: "Everyday form, reconfigured",
-    image: "/images/panel-tee.svg",
+    image: "/ORA/images/panel-tee.svg",
     intro: "A study in contrast, line and proportion.",
     details: [
       "Heavyweight cotton jersey",
@@ -62,7 +62,7 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <div className="hero-art"><img src="/images/structure-tee.svg" alt="ØRA Structure Tee design study" /></div>
+          <div className="hero-art"><img src="/ORA/images/structure-tee.svg" alt="ØRA Structure Tee design study" /></div>
           <div className="hero-shade" />
           <div className="hero-copy">
             <div className="eyebrow">A different point of view / 001</div>
@@ -101,7 +101,7 @@ export default function Home() {
         </section>
 
         <section className="manifesto" id="about">
-          <div className="manifesto-art"><img src="/images/panel-tee.svg" alt="ØRA Panel Tee construction study" /></div>
+          <div className="manifesto-art"><img src="/ORA/images/panel-tee.svg" alt="ØRA Panel Tee construction study" /></div>
           <div className="manifesto-copy">
             <div className="eyebrow">The ØRA philosophy</div>
             <h2>Designed<br /><em>differently.</em></h2>
