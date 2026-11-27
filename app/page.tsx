@@ -1,36 +1,137 @@
 "use client";
-import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowRight, Plus, Minus, X, ShoppingBag } from "lucide-react";
 
-type Product = { id: string; number: string; name: string; type: string; price: number; image: string; description: string; colour: string; };
-type CartLine = { product: Product; quantity: number; size: string };
-const products: Product[] = [
- {id:"structure",number:"01",name:"Structure Tee",type:"Architectural jersey",price:95,image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85",description:"A box-fit silhouette re-engineered through a sculpted sleeve and a diagonal architectural seam.",colour:"Washed black"},
- {id:"wrap",number:"02",name:"Wrap Tee",type:"Asymmetric jersey",price:110,image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85",description:"An asymmetric overlapping front with considered drape and an adjustable side fastening.",colour:"Stone"},
- {id:"panel",number:"03",name:"Panel Tee",type:"Cut-and-sew jersey",price:105,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85",description:"Curved panel lines and unexpected sleeve construction give this everyday form a new profile.",colour:"Charcoal"}
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+
+const products = [
+  {
+    number: "01",
+    name: "Structure Tee",
+    category: "The architectural essential",
+    image: "/images/structure-tee.svg",
+    intro: "A familiar form, given a new architecture.",
+    details: [
+      "Relaxed, box-fit silhouette",
+      "Sculpted 3D sleeve with an extended curved panel",
+      "Diagonal architectural seam across the front",
+      "Custom engraved metal Ø hardware",
+      "Proposed 280 GSM heavyweight cotton jersey",
+    ],
+    tone: "Washed black",
+  },
+  {
+    number: "02",
+    name: "Wrap Tee",
+    category: "An exercise in movement",
+    image: "/images/wrap-tee.svg",
+    intro: "An asymmetric layer that moves with the body.",
+    details: [
+      "Relaxed boxy silhouette",
+      "Asymmetric overlapping front",
+      "Natural drape through the wrap construction",
+      "Adjustable side fastening",
+      "Custom Ø cord hardware",
+    ],
+    tone: "Stone",
+  },
+  {
+    number: "03",
+    name: "Panel Tee",
+    category: "Everyday form, reconfigured",
+    image: "/images/panel-tee.svg",
+    intro: "A study in contrast, line and proportion.",
+    details: [
+      "Heavyweight cotton jersey",
+      "Contrasting fabric panels",
+      "Curved, organic seam construction",
+      "Sculpted sleeve panels",
+      "Distinct front and back construction",
+    ],
+    tone: "Charcoal / stone",
+  },
 ];
-const money=(amount:number)=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(amount);
-export default function Home(){
- const [cart,setCart]=useState<CartLine[]>([]);const [cartOpen,setCartOpen]=useState(false);const [toast,setToast]=useState("");
- const count=cart.reduce((sum,line)=>sum+line.quantity,0);const subtotal=useMemo(()=>cart.reduce((sum,line)=>sum+line.product.price*line.quantity,0),[cart]);
- function addToBag(product:Product,size="M"){setCart(current=>{const existing=current.find(line=>line.product.id===product.id&&line.size===size);if(existing)return current.map(line=>line.product.id===product.id&&line.size===size?{...line,quantity:line.quantity+1}:line);return [...current,{product,quantity:1,size}];});setToast(product.name+" added to bag");window.setTimeout(()=>setToast(""),2200);}
- function changeQty(id:string,size:string,delta:number){setCart(current=>current.map(line=>line.product.id===id&&line.size===size?{...line,quantity:line.quantity+delta}:line).filter(line=>line.quantity>0));}
- return <>
-  <div className="announcement">Complimentary delivery on orders over €150 · Collection 001</div>
-  <header className="header"><nav className="nav"><a href="#collection">SHOP</a><a href="#about">ABOUT</a></nav><a className="wordmark" href="#" aria-label="ØRA home">ØRA</a><div className="header-right"><a href="#journal">JOURNAL</a><button className="cart-button" onClick={()=>setCartOpen(true)}><ShoppingBag size={14} strokeWidth={1.5} style={{verticalAlign:"middle",marginRight:7}}/>BAG ({count})</button></div></header>
-  <main>
-   <section className="hero"><div className="hero-image"/><div className="hero-copy"><div className="eyebrow">ØRA / Collection 001 — Core Tees</div><h1>MORE THAN A TEE.<br/><em>A STRUCTURE.</em></h1><p className="hero-sub">Everyday forms, reconsidered through shape, proportion and construction.</p><a className="button" href="#collection">Explore collection <ArrowDownRight size={14}/></a></div><div className="micro" style={{position:"absolute",right:"4.5vw",top:30,color:"white"}}>01 / 03 — The first study</div></section>
-   <section className="section" id="collection"><div className="section-head"><div><div className="eyebrow">The first study / 2026</div><h2 className="section-title">Collection <em>001</em></h2></div><a className="text-link" href="#about">Discover the ØRA approach ↗</a></div>
-    <div className="product-grid">{products.map(product=><article className="product-card" key={product.id}><div className="product-image"><img src={product.image} alt={product.name+" concept editorial"}/><span className="product-index">ØRA — {product.number}</span></div><div className="product-meta"><div><div className="product-name">{product.name}</div><div className="product-type">{product.type}</div></div><span className="price">{money(product.price)}</span></div><div className="product-actions"><span className="micro">{product.colour}</span><button className="add-link" onClick={()=>addToBag(product)}>Quick add +</button></div></article>)}</div>
-   </section>
-   <section className="editorial" id="about"><div className="editorial-image" role="img" aria-label="Editorial fashion portrait"/><div className="editorial-copy"><div className="eyebrow">The ØRA philosophy</div><h2>Designed<br/><em>differently.</em></h2><p>We look at the familiar from a different angle. Shape, proportion and construction become the language — quiet details do the talking. No excess. No shortcuts. Just considered pieces with a point of view.</p><a className="text-link" href="#construction">The way we construct ↗</a></div></section>
-   <section className="construction" id="construction"><div className="construction-grid"><div className="construction-visual" role="img" aria-label="Close-up of heavyweight cotton jersey"/><div><div className="eyebrow">Form follows feeling / 001</div><h2>Built into<br/><em>the form.</em></h2><p>Our first collection starts with the T-shirt and asks what it can become. Sculpted sleeves, considered panel lines and unexpected proportions are developed in the pattern — not printed on afterwards.</p><div className="feature-list"><div><span>01 / Silhouette</span><span>Box fit, reworked</span></div><div><span>02 / Material</span><span>Heavyweight cotton</span></div><div><span>03 / Detail</span><span>Custom Ø hardware</span></div></div></div></div></section>
-   <section className="newsletter" id="journal"><div className="eyebrow">Notes from ØRA</div><h2>Stay in the <em style={{fontFamily:"var(--serif)"}}>form.</em></h2><p>Collection releases, studio notes and considered things. Nothing unnecessary.</p><form className="newsletter-form" onSubmit={e=>{e.preventDefault();setToast("Thank you — you're on the list.");}}><input type="email" placeholder="Your email address" aria-label="Email address" required/><button type="submit">Subscribe ↗</button></form></section>
-  </main>
-  <footer className="footer"><div className="footer-top"><div className="footer-brand"><div className="footer-logo">ØRA</div><p className="footer-note">Contemporary essentials, re-engineered.<br/>Different by design.</p></div><div className="footer-col"><span>Explore</span><a href="#collection">Collection 001</a><a href="#about">Our approach</a><a href="#construction">Construction</a></div><div className="footer-col"><span>Information</span><a href="mailto:studio@ora.example">Contact</a><a href="#journal">Newsletter</a><a href="#top">Instagram ↗</a></div></div><div className="footer-bottom"><span>© ØRA 2026</span><span>Different by design.</span><span>Designed with intention.</span></div></footer>
-  {cartOpen&&<><div className="drawer-backdrop" onClick={()=>setCartOpen(false)}/><aside className="drawer" aria-label="Shopping bag"><div className="drawer-head"><span>Your bag ({count})</span><button className="close" onClick={()=>setCartOpen(false)} aria-label="Close bag"><X size={20}/></button></div>
-   {cart.length===0?<div className="empty-cart">Your bag is currently empty.<br/><br/><a className="text-link" href="#collection" onClick={()=>setCartOpen(false)}>Explore Collection 001 ↗</a></div>:<div style={{overflowY:"auto"}}>{cart.map(line=><div className="cart-line" key={line.product.id+line.size}><img className="cart-thumb" src={line.product.image} alt={line.product.name}/><div><h3>{line.product.name}</h3><p>{line.product.colour} · Size {line.size}</p><p>{money(line.product.price)}</p><div className="qty"><button onClick={()=>changeQty(line.product.id,line.size,-1)} aria-label="Decrease quantity"><Minus size={11}/></button><span>{line.quantity}</span><button onClick={()=>changeQty(line.product.id,line.size,1)} aria-label="Increase quantity"><Plus size={11}/></button></div></div></div>)}</div>}
-   <div className="drawer-bottom"><div className="drawer-total"><span>Subtotal</span><span>{money(subtotal)}</span></div><button className="button dark" style={{width:"100%"}} disabled={cart.length===0} onClick={()=>setToast("Checkout integration is not configured yet.")}>Continue to checkout <ArrowRight size={14}/></button><p className="micro" style={{color:"var(--muted)",lineHeight:1.7}}>Shipping and taxes calculated at checkout. Secure checkout will be enabled before launch.</p></div></aside></>}
-  {toast&&<div className="toast" role="status">{toast}</div>}
- </>;
+
+export default function Home() {
+  return (
+    <>
+      <div className="announcement">ØRA — COLLECTION 001 · DIFFERENT BY DESIGN</div>
+      <header className="header">
+        <nav className="nav"><a href="#collection">Collection</a><a href="#about">The approach</a></nav>
+        <a className="wordmark" href="#" aria-label="ØRA home">ØRA</a>
+        <a className="header-link" href="#contact">Studio <ArrowUpRight size={13} /></a>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-art"><img src="/images/structure-tee.svg" alt="ØRA Structure Tee design study" /></div>
+          <div className="hero-shade" />
+          <div className="hero-copy">
+            <div className="eyebrow">A different point of view / 001</div>
+            <h1>MORE THAN A TEE.<br /><em>A STRUCTURE.</em></h1>
+            <p>Everyday forms, reconsidered through shape, proportion and construction.</p>
+            <a className="button" href="#collection">Explore Collection 001 <ArrowDownRight size={14} /></a>
+          </div>
+          <div className="hero-index">01 — 03<br />THE FIRST STUDY</div>
+        </section>
+
+        <section className="collection section" id="collection">
+          <div className="section-head">
+            <div><div className="eyebrow">The first study / 2026</div><h2>Collection <em>001</em></h2></div>
+            <p>Three interpretations of the everyday tee.<br />One considered design language.</p>
+          </div>
+          <div className="product-grid">
+            {products.map((product) => (
+              <article className="product-card" key={product.number}>
+                <div className="product-image">
+                  <img src={product.image} alt={product.name + " original ØRA garment design illustration"} />
+                  <span className="product-index">ØRA / {product.number}</span>
+                  <span className="image-caption">GARMENT STUDY — FRONT VIEW</span>
+                </div>
+                <div className="product-heading">
+                  <div><div className="product-name">{product.name}</div><div className="product-category">{product.category}</div></div>
+                  <span className="product-number">{product.number} / 03</span>
+                </div>
+                <p className="product-intro">{product.intro}</p>
+                <div className="detail-label">DESIGN DETAILS</div>
+                <ul className="detail-list">{product.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                <div className="product-tone"><span>COLOUR STUDY</span><span>{product.tone}</span></div>
+              </article>
+            ))}
+          </div>
+          <p className="collection-note">Design direction and garment specifications shown. Final samples, colour approvals and release details will be confirmed before sale.</p>
+        </section>
+
+        <section className="manifesto" id="about">
+          <div className="manifesto-art"><img src="/images/panel-tee.svg" alt="ØRA Panel Tee construction study" /></div>
+          <div className="manifesto-copy">
+            <div className="eyebrow">The ØRA philosophy</div>
+            <h2>Designed<br /><em>differently.</em></h2>
+            <p>We look at the familiar from a different angle. Shape, proportion and construction become the language. Quiet details do the talking. No excess. No shortcuts. Just considered pieces with a point of view.</p>
+            <a className="text-link" href="#construction">The way we construct <ArrowUpRight size={13} /></a>
+          </div>
+        </section>
+
+        <section className="construction section" id="construction">
+          <div className="construction-head"><div className="eyebrow">Form follows feeling / 001</div><h2>Built into <em>the form.</em></h2><p>Details are developed in the pattern — not printed on afterwards.</p></div>
+          <div className="principles">
+            <div><span>01 / SILHOUETTE</span><strong>Box fit, reworked</strong><p>Familiar proportions with sculpted sleeves and considered volume.</p></div>
+            <div><span>02 / CONSTRUCTION</span><strong>Seams with intention</strong><p>Diagonal lines, curved panels and asymmetric layering.</p></div>
+            <div><span>03 / FINISH</span><strong>Custom Ø hardware</strong><p>Distinctive metal and cord details integrated into the garment.</p></div>
+          </div>
+        </section>
+
+        <section className="closing" id="contact">
+          <div className="eyebrow">ØRA / Est. in intention</div>
+          <h2>Different<br /><em>by design.</em></h2>
+          <p>Collection 001. The beginning of a new uniform.</p>
+          <a className="button light" href="mailto:studio@ora.studio">Contact the studio <ArrowUpRight size={14} /></a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a className="footer-logo" href="#">ØRA</a>
+        <span>MORE THAN A TEE. A STRUCTURE.</span>
+        <span>© ØRA 2026</span>
+      </footer>
+    </>
+  );
 }
