@@ -1,0 +1,2 @@
+import { SiteHeader, SiteFooter } from "../store-data";
+export default function BagPage() { return <><SiteHeader/><main className="inner-page bag-page"><div className="eyebrow">Your selection</div><h1 className="page-title">The bag<span>—</span></h1><p className="page-lede">Your bag is currently empty.</p><p className="bag-note">Online purchasing is not active yet. Product availability, final pricing and checkout will be added when Collection 001 is ready for release.</p><a className="button" href="/ORA/shop/">Explore the collection ↗</a></main><SiteFooter/></>; }
