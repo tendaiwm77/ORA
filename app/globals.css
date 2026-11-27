@@ -12,3 +12,32 @@
 .closing{background:#242421;color:var(--paper);padding:105px 7vw 115px}.closing h2{font-size:clamp(55px,9vw,120px);line-height:.88;letter-spacing:-.08em;font-weight:500;margin:26px 0}.closing p{font-size:12px;color:#aaa9a1;margin:0 0 28px}.footer{padding:27px 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:8px;color:#6d6b64}.footer-logo{font:600 25px var(--sans);letter-spacing:.15em;color:var(--ink)}
 @media(max-width:760px){.header{height:68px;padding:0 5vw}.nav{gap:15px;font-size:8px}.wordmark{font-size:26px}.header-link{font-size:8px}.hero{height:76vh;min-height:590px}.hero-art{inset:0 0 0 20%;opacity:.9}.hero-shade{background:linear-gradient(90deg,#292925 0%,rgba(41,41,37,.88) 38%,rgba(41,41,37,.1) 100%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 55%)}.hero-copy{padding:0 6vw 13vw}.hero-index{color:#f1efe8}.section{padding:78px 5vw}.section-head{align-items:flex-start;flex-direction:column;gap:18px}.product-grid{grid-template-columns:1fr 1fr;gap:35px 12px}.product-card:last-child{grid-column:1/-1}.product-card:last-child .product-image{height:115vw}.product-image{height:68vw}.product-name{font-size:14px}.product-intro{font-size:15px}.detail-list li{font-size:10px}.manifesto{grid-template-columns:1fr}.manifesto-art{height:115vw;max-height:600px}.manifesto-copy{padding:75px 7vw}.construction{padding:80px 5vw}.construction-head{grid-template-columns:1fr;gap:20px}.construction-head .eyebrow{grid-column:auto}.principles{grid-template-columns:1fr;gap:0;margin-top:35px}.principles>div{padding:20px 0;border-top:1px solid var(--line)}.principles strong{margin:13px 0 6px}.closing{padding:85px 6vw}.footer{padding:24px 5vw;flex-wrap:wrap}.footer span:nth-child(2){display:none}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-card:last-child{grid-column:auto}.product-image,.product-card:last-child .product-image{height:115vw}.product-card:last-child .product-image{height:115vw}.product-category{font-size:7px}}
+
+/* Multi-page storefront */
+.header{position:sticky;top:0;background:var(--paper)}
+.product-card-link{display:block}.product-card-link:hover .product-image img{transform:scale(1.025)}
+.shop-all{display:flex;justify-content:flex-end;margin-top:35px}
+.inner-page{padding:90px 5vw 120px;min-height:65vh}
+.page-title{font-size:clamp(54px,9vw,112px);font-weight:500;letter-spacing:-.08em;line-height:.9;margin:25px 0}
+.page-title span{font:400 .42em var(--serif);margin-left:18px;color:var(--muted)}
+.page-title em,.collection-banner h1 em{font-family:var(--serif);font-weight:400}
+.page-lede{font:20px/1.6 var(--serif);max-width:560px;color:#5e5c55;margin:0 0 55px}
+.shop-grid{margin-top:20px}
+.collection-banner{padding:110px 5vw 75px;background:#d5d2ca}
+.collection-banner h1{font-size:clamp(56px,9vw,112px);font-weight:500;letter-spacing:-.08em;line-height:.9;margin:25px 0}
+.collection-banner p{font:19px/1.6 var(--serif);max-width:480px;color:#5e5c55}
+.about-page .page-lede{max-width:680px}
+.about-image{height:min(75vw,720px);background:#d5d2ca;display:flex;align-items:center;justify-content:center;margin:55px 0}
+.about-image img{width:100%;height:100%;object-fit:contain}
+.about-page .principles{margin-top:65px}
+.bag-page{padding-top:120px}.bag-note{font-size:12px;line-height:1.8;color:var(--muted);max-width:460px;margin:-25px 0 32px}
+.product-detail-page{display:grid;grid-template-columns:1.1fr .9fr;min-height:75vh}
+.detail-visual{background:#d5d2ca;min-height:650px;display:flex;align-items:center;justify-content:center}
+.detail-visual img{width:100%;height:100%;max-height:850px;object-fit:contain}
+.detail-copy{padding:9% 8%;align-self:center}
+.detail-copy h1{font-size:clamp(42px,5vw,70px);font-weight:500;letter-spacing:-.07em;line-height:.95;margin:24px 0}
+.detail-intro{font:20px/1.5 var(--serif);margin:0 0 30px}
+.detail-tone{font:9px var(--mono);letter-spacing:.13em;color:var(--muted);margin-bottom:35px}
+.detail-copy .detail-list{margin-bottom:30px}
+.detail-copy .collection-note{margin:28px 0}
+@media(max-width:760px){.header{position:relative}.inner-page{padding:70px 5vw 90px}.collection-banner{padding:80px 5vw 55px}.product-detail-page{grid-template-columns:1fr}.detail-visual{min-height:105vw;max-height:620px}.detail-copy{padding:65px 6vw 85px}.about-image{height:110vw}.bag-page{padding-top:90px}}
