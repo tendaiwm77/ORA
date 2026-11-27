@@ -123,7 +123,7 @@ export default function Home() {
           <div className="eyebrow">ØRA / Est. in intention</div>
           <h2>Different<br /><em>by design.</em></h2>
           <p>Collection 001. The beginning of a new uniform.</p>
-          <a className="button light" href="mailto:studio@ora.studio">Contact the studio <ArrowUpRight size={14} /></a>
+          <a className="button light" href="#collection">Explore the collection <ArrowUpRight size={14} /></a>
         </section>
       </main>
 
