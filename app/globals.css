@@ -41,3 +41,96 @@
 .detail-copy .detail-list{margin-bottom:30px}
 .detail-copy .collection-note{margin:28px 0}
 @media(max-width:760px){.header{position:relative}.inner-page{padding:70px 5vw 90px}.collection-banner{padding:80px 5vw 55px}.product-detail-page{grid-template-columns:1fr}.detail-visual{min-height:105vw;max-height:620px}.detail-copy{padding:65px 6vw 85px}.about-image{height:110vw}.bag-page{padding-top:90px}}
+
+
+/* ØRA Collection 001 editorial direction */
+:root{--paper:#f0eee9;--ink:#090909;--muted:#77736d;--line:rgba(9,9,9,.22)}
+body{background:var(--paper);color:var(--ink)}
+.announcement{display:none}
+.header{height:64px;background:#050505;color:#fff;border:0;padding:0 3vw;grid-template-columns:1fr auto 1fr;position:sticky;top:0}
+.wordmark{justify-self:start;color:#fff;font-size:34px;letter-spacing:.08em;font-weight:400}
+.nav{justify-content:center;gap:clamp(16px,3vw,42px);font:10px var(--sans);letter-spacing:.1em;color:#fff}
+.header-link{color:#fff;font:10px var(--sans)}
+.hero{height:min(720px,72vh);min-height:500px;align-items:flex-end;background:#252321}
+.hero-art{inset:0;background:#292724}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;mix-blend-mode:normal;opacity:1}
+.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.24) 56%,rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.42),transparent 65%)}
+.hero-copy{padding:0 0 4vw 4.2vw;max-width:760px}
+.hero-copy .eyebrow{font:11px var(--sans);letter-spacing:.16em}
+.hero h1{font:400 clamp(44px,5.3vw,76px)/.98 var(--serif);letter-spacing:.005em;margin:22px 0 30px}
+.hero h1 em{font-style:normal;font-family:var(--serif)}
+.hero-copy p{display:none}
+.hero-index{color:#fff;right:4vw;top:auto;bottom:38px;font:10px var(--sans);letter-spacing:.12em}
+.button{padding:14px 18px;font:10px var(--sans);letter-spacing:.08em}
+.section{padding:34px 2.2vw 24px}
+.section-head{align-items:center;margin-bottom:18px}
+.section-head .eyebrow{display:none}
+.section-head h2{font:400 clamp(24px,2.2vw,34px) var(--serif);letter-spacing:-.03em;margin:0}
+.section-head>p{display:none}
+.product-grid{gap:16px}
+.product-image{height:clamp(250px,33vw,440px);background:#d7d2ca}
+.product-image img{object-fit:cover;object-position:center;height:100%;width:300%;max-width:none;transform:translateX(calc(var(--panel,0)*-33.333%));}
+.product-card:nth-child(1) .product-image img{object-position:0% 50%}
+.product-card:nth-child(2) .product-image img{object-position:50% 50%}
+.product-card:nth-child(3) .product-image img{object-position:100% 50%}
+.product-card:hover .product-image img{transform:scale(1.02)}
+.product-index{background:rgba(245,243,238,.8);padding:7px 9px;top:12px;left:12px}
+.image-caption{display:none}
+.product-heading{padding:13px 0 0}
+.product-name{font:500 15px var(--sans);text-transform:uppercase}
+.product-category{font:8px var(--sans);letter-spacing:.08em}
+.product-number{font:9px var(--sans)}
+.product-intro{font:15px var(--serif);margin:10px 0 13px}
+.text-link{font:9px var(--sans);letter-spacing:.08em}
+.collection-note{margin:22px 0 0;padding-top:12px;font:9px var(--sans)}
+.manifesto{grid-template-columns:1.15fr .85fr .85fr;min-height:340px;background:#080808;color:#f2f0eb}
+.manifesto-art{min-height:340px;background:#c9c4bb}
+.manifesto-art img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.manifesto-copy{padding:9%;background:#080808;color:#f2f0eb}
+.manifesto-copy .eyebrow{color:#b6b2aa}
+.manifesto h2{font:400 clamp(32px,3vw,48px)/.98 var(--serif);letter-spacing:0;margin:20px 0}
+.manifesto h2 em{font-style:normal}
+.manifesto-copy p{font:12px/1.65 var(--sans);color:#e0ddd6}
+.manifesto-copy .button{width:max-content}
+.movement-copy{padding:9%;background:#e2ded6;color:#111;display:flex;flex-direction:column;justify-content:center}
+.movement-copy h3{font:400 clamp(18px,1.8vw,27px) var(--serif);margin:16px 0 10px}
+.movement-copy p{font:12px/1.6 var(--sans);color:#4d4a44;margin:0 0 24px}
+.closing{padding:90px 6vw;background:#090909;color:#f0eee9}
+.closing h2{font:400 clamp(52px,8vw,105px)/.92 var(--serif);letter-spacing:0}
+.closing h2 em{font-style:normal}
+.footer{background:#050505;color:#d4d1cb;padding:25px 3vw}
+.footer-logo{color:#fff;font-weight:400}
+.footer nav{display:flex;gap:22px;font:9px var(--sans);letter-spacing:.08em}
+.footer nav a{color:#fff}
+.inner-page{background:var(--paper)}
+.collection-banner{background:#dedad2}
+.detail-visual{background:#d8d3ca}
+.detail-visual img{width:300%;max-width:none;object-fit:cover;object-position:center}
+.product-detail-page .detail-visual{overflow:hidden}
+.product-detail-page .detail-visual img{width:100%;object-fit:cover}
+@media(max-width:760px){
+ .header{height:62px;padding:0 4vw;grid-template-columns:auto 1fr auto}
+ .wordmark{font-size:28px}
+ .nav{gap:11px;font-size:8px}
+ .nav a:nth-child(3){display:none}
+ .hero{height:72vh;min-height:530px}
+ .hero-art{inset:0}
+ .hero-art img{object-position:50% 50%}
+ .hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.12)),linear-gradient(0deg,rgba(0,0,0,.45),transparent 70%)}
+ .hero-copy{padding:0 5vw 12vw}
+ .hero h1{font-size:clamp(38px,9vw,58px)}
+ .section{padding:28px 4vw 35px}
+ .product-grid{gap:24px 10px}
+ .product-image{height:65vw}
+ .product-card:last-child .product-image{height:65vw}
+ .product-name{font-size:12px}
+ .product-category{font-size:7px}
+ .product-intro{font-size:13px}
+ .manifesto{grid-template-columns:1fr 1fr}
+ .manifesto-art{grid-column:1/-1;height:72vw;min-height:0}
+ .manifesto-copy,.movement-copy{padding:34px 6vw}
+ .manifesto h2{font-size:36px}
+ .manifesto-copy p,.movement-copy p{font-size:11px}
+ .footer{gap:15px}
+ .footer nav{order:3;width:100%;flex-wrap:wrap}
+}
