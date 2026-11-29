@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {products} from "./store-data";
+import {products} from "./catalogue";
 type Item={slug:string;size:string;qty:number};
 const KEY="ora-cart-v1";
 function read():Item[]{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}}
